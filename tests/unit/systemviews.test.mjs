@@ -135,7 +135,7 @@ test('the readiness of the user\'s system: the TRL of every part, and no TRL of 
   const d = open(USER);
   const r = /** @type {import('../../assets/composer/js/model/systemviews.js').Readiness} */ (resolve(cat, d).readiness);
   // the parts in the order of the catalog sources, each with the TRL of its project (_data/projects.yml)
-  assert.deepEqual(r.parts.map((x) => [x.source, x.trl]), [['openrmap', 3], ['openspp', 3], ['openfibre', 3], ['opencrypto', 3], ['olo', 3]]);
+  assert.deepEqual(r.parts.map((x) => [x.source, x.trl]), [['openrmap', 4], ['openspp', 4], ['openfibre', 4], ['opencrypto', 3], ['olo', 4]]);
   assert.deepEqual([...(r.parts.find((x) => x.source === 'opencrypto')?.instances ?? [])].sort(), ['frm0', 'frm1', 'frm2', 'frm3', 'ocr0', 'ocr1', 'ocr2', 'ocr3']);
   // Open Logic: the decoder, the ECC monitor and the inserted reset generator
   assert.ok(['dec0', 'edac0'].every((x) => r.parts.find((p) => p.source === 'olo')?.instances.includes(x)));

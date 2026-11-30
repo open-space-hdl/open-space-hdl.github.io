@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "catalog": "75afe851b7e7",
+  "catalog": "87d5cbef5017",
   "entity": "spw_compression_node_pipeline_reset",
   "ports": [
     {
@@ -6431,8 +6431,8 @@
       {
         "source": "openspp",
         "name": "OpenSPP",
-        "trl": 3,
-        "status": "Fully verified by simulation. Not yet tested on hardware, no flight heritage.",
+        "trl": 4,
+        "status": "Tested on hardware in the laboratory in a reference system (Octet String Service with CPTP); other functions verified by simulation. No flight heritage.",
         "instances": [
           "nchar0",
           "spp0"
@@ -6451,8 +6451,8 @@
       {
         "source": "opencompact",
         "name": "OpenCompact",
-        "trl": 3,
-        "status": "Fully verified by simulation. Not yet tested on hardware, no flight heritage.",
+        "trl": 4,
+        "status": "Tested on hardware in the laboratory in a reference system (four lossless and near-lossless configurations); other configurations verified by simulation. No flight heritage.",
         "instances": [
           "och0"
         ]
@@ -6460,8 +6460,8 @@
       {
         "source": "olo",
         "name": "Open Logic FT",
-        "trl": 3,
-        "status": "Fully verified by simulation. Not yet tested on hardware, no flight heritage.",
+        "trl": 4,
+        "status": "Tested on hardware in the laboratory in a reference system (the ft entities and functions it exercised); other entities and functions verified by simulation. No flight heritage.",
         "instances": [
           "edac0",
           "prst0",

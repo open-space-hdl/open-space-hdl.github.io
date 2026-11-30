@@ -81,6 +81,9 @@ test('a project that is not public yet shows Coming soon and no links, a public 
   const ispRow = page.locator('.status-table tbody tr').filter({ hasText: 'OpenISP' });
   await expect(ispRow.locator('a.project-name')).toHaveAttribute('href', '/openisp/');
   await expect(ispRow.locator('.trl-scale')).toHaveAttribute('aria-label', 'Level 3 of 9');
+  // a project tested on hardware in a reference system
+  const ofbRow = page.locator('.status-table tbody tr').filter({ hasText: 'OpenFibre' });
+  await expect(ofbRow.locator('.trl-scale')).toHaveAttribute('aria-label', 'Level 4 of 9');
 });
 
 test('every project card has a tagline and a summary of one sentence', async ({ page }) => {

@@ -38,13 +38,18 @@ permalink: /roadmap/
       <p class="eyebrow">In progress</p>
       <h2 id="hardware-title">Hardware tests for TRL 4</h2>
       <p>
-        The cores are at TRL 3: fully verified by simulation. TRL 4 needs synthesis and timing closure on a target
-        FPGA as part of a reference system of the family, and a hardware test of that system in the laboratory, with a
-        test plan and a test report that states which functions of each contained core were exercised.
+        TRL 4 needs synthesis and timing closure on a target FPGA as part of a reference system of the family, and a
+        hardware test of that system in the laboratory, with a test plan and a test report that states which functions
+        of each contained core were exercised. The cores that no reference system has tested yet are at TRL 3: fully
+        verified by simulation.
       </p>
       <p>
-        The first system in hardware is a SpaceFibre node with RMAP control and CCSDS 123.0-B-2 compression of four
-        image channels into Space Packets on an AMD Versal evaluation board. It covers four cores:
+        The first system passed its hardware test: a SpaceFibre node with RMAP control and CCSDS 123.0-B-2 compression
+        of four image channels into Space Packets on an AMD Versal evaluation board, built with every timing constraint
+        met and tested against a commercial SpaceFibre interface. Its four cores and the Open Logic FT entities it uses
+        are at TRL 4 for the functions the test exercised; the
+        <a href="{{ '/trl/' | relative_url }}">TRL page</a> states the scope of each. The roles of the four cores in
+        the system:
       </p>
       <div class="table-frame">
         <table class="trl-table roadmap-table">

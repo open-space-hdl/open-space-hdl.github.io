@@ -37,8 +37,8 @@
   summary: SpaceFibre port with 1 to 4 lanes, up to 32 virtual channels, quality of service, broadcast and error recovery.
   public: true
   docs: true
-  trl: 3
-  trl_status: Fully verified by simulation. Not yet tested on hardware, no flight heritage.
+  trl: 4
+  trl_status: Tested on hardware in the laboratory in a reference system (4 lanes, 2 virtual channels at 6.25 Gbit/s per lane, Versal GTY adapter); other configurations verified by simulation. No flight heritage.
   roadmap: true
 
 - name: OpenRMAP
@@ -48,8 +48,8 @@
   summary: RMAP target and initiator for reading and writing remote memory over SpaceWire and SpaceFibre networks.
   public: true
   docs: true
-  trl: 3
-  trl_status: Fully verified by simulation. Not yet tested on hardware, no flight heritage.
+  trl: 4
+  trl_status: Tested on hardware in the laboratory in a reference system (RMAP Target); other functions verified by simulation. No flight heritage.
   roadmap: true
 
 - name: OpenSPP
@@ -59,8 +59,8 @@
   summary: Space Packet service with APID routing and loss detection for up to 16 send and 16 receive ports, over SpaceWire, SpaceFibre or other links.
   public: true
   docs: true
-  trl: 3
-  trl_status: Fully verified by simulation. Not yet tested on hardware, no flight heritage.
+  trl: 4
+  trl_status: Tested on hardware in the laboratory in a reference system (Octet String Service with CPTP); other functions verified by simulation. No flight heritage.
   roadmap: true
 
 - name: OpenCAN
@@ -88,8 +88,8 @@
   summary: Lossless and near-lossless compressor for multispectral and hyperspectral images, with all predictors and entropy coders of the standard.
   public: true
   docs: true
-  trl: 3
-  trl_status: Fully verified by simulation. Not yet tested on hardware, no flight heritage.
+  trl: 4
+  trl_status: Tested on hardware in the laboratory in a reference system (four lossless and near-lossless configurations); other configurations verified by simulation. No flight heritage.
   roadmap: true
 
 - name: OpenCrypto
@@ -132,5 +132,5 @@
   summary: "Fault-tolerant fork of Open Logic: RAMs and FIFOs with SECDED ECC, clock crossings with triplicated synchronisers."
   public: true
   docs: true
-  trl: 3
-  trl_status: Fully verified by simulation. Not yet tested on hardware, no flight heritage.
+  trl: 4
+  trl_status: Tested on hardware in the laboratory in a reference system (the ft entities and functions it exercised); other entities and functions verified by simulation. No flight heritage.

@@ -82,6 +82,6 @@ test('the readiness of the parts of the user\'s system, without a TRL of the sys
   await page.locator('input[type="file"]').setInputFiles({ name: 'spfi_encrypt.composer.json', mimeType: 'application/json', buffer: fixture });
   await expect(page.locator('[data-view="readiness"]')).toHaveText('Parts at TRL 3 or higher (lowest: 3). The composed system has no TRL of its own: it is checked by elaboration and a run to 0 ns.');
   await expect(page.locator('[data-view="parts"] li')).toHaveText([
-    'OpenRMAP TRL 3, 1 block', 'OpenSPP TRL 3, 2 blocks', 'OpenFibre TRL 3, 2 blocks', 'OpenCrypto TRL 3, 8 blocks', /^Open Logic FT TRL 3, \d+ blocks$/,
+    'OpenRMAP TRL 4, 1 block', 'OpenSPP TRL 4, 2 blocks', 'OpenFibre TRL 4, 2 blocks', 'OpenCrypto TRL 3, 8 blocks', /^Open Logic FT TRL 4, \d+ blocks$/,
   ]);
 });

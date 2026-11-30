@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "catalog": "75afe851b7e7",
+  "catalog": "87d5cbef5017",
   "entity": "dual_rmap_node",
   "ports": [
     {
@@ -4285,8 +4285,8 @@
       {
         "source": "openrmap",
         "name": "OpenRMAP",
-        "trl": 3,
-        "status": "Fully verified by simulation. Not yet tested on hardware, no flight heritage.",
+        "trl": 4,
+        "status": "Tested on hardware in the laboratory in a reference system (RMAP Target); other functions verified by simulation. No flight heritage.",
         "instances": [
           "rmap_node0/rmap0",
           "rmap_node1/rmap0"
@@ -4295,8 +4295,8 @@
       {
         "source": "olo",
         "name": "Open Logic FT",
-        "trl": 3,
-        "status": "Fully verified by simulation. Not yet tested on hardware, no flight heritage.",
+        "trl": 4,
+        "status": "Tested on hardware in the laboratory in a reference system (the ft entities and functions it exercised); other entities and functions verified by simulation. No flight heritage.",
         "instances": [
           "rmap_node0/auto_rst_sys",
           "rmap_node1/auto_rst_sys"
@@ -4309,7 +4309,7 @@
     {
       "name": "spw_port",
       "netlist": {
-        "catalog": "75afe851b7e7",
+        "catalog": "87d5cbef5017",
         "entity": "spw_port",
         "ports": [
           {
@@ -5496,7 +5496,7 @@
     {
       "name": "rmap_node",
       "netlist": {
-        "catalog": "75afe851b7e7",
+        "catalog": "87d5cbef5017",
         "entity": "rmap_node",
         "ports": [
           {
