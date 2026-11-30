@@ -1,7 +1,7 @@
 {
  "format": "open-space-composer-catalog",
  "formatVersion": 1,
- "id": "75afe851b7e7",
+ "id": "87d5cbef5017",
  "sources": [
   {
    "id": "openwire",
@@ -133,8 +133,8 @@
     "hdl/omap_core/src/omap_core_demux.vhd",
     "hdl/omap_core/src/omap_core.vhd"
    ],
-   "trl": 3,
-   "trlStatus": "Fully verified by simulation. Not yet tested on hardware, no flight heritage.",
+   "trl": 4,
+   "trlStatus": "Tested on hardware in the laboratory in a reference system (RMAP Target); other functions verified by simulation. No flight heritage.",
    "changes": [
     {
      "previous": "55033637795a009132286f60da90a6a876a9c087",
@@ -259,8 +259,8 @@
     "hdl/spp_packetizer/src/spp_packetizer_segmenter.vhd",
     "hdl/spp_packetizer/src/spp_packetizer.vhd"
    ],
-   "trl": 3,
-   "trlStatus": "Fully verified by simulation. Not yet tested on hardware, no flight heritage.",
+   "trl": 4,
+   "trlStatus": "Tested on hardware in the laboratory in a reference system (Octet String Service with CPTP); other functions verified by simulation. No flight heritage.",
    "changes": [
     {
      "previous": "2d7ee8f92175d15e41d1e069f0db663de951d0c6",
@@ -406,8 +406,8 @@
     "hdl/ofb_core/src/ofb_core_cc.vhd",
     "hdl/ofb_core/src/ofb_core.vhd"
    ],
-   "trl": 3,
-   "trlStatus": "Fully verified by simulation. Not yet tested on hardware, no flight heritage.",
+   "trl": 4,
+   "trlStatus": "Tested on hardware in the laboratory in a reference system (4 lanes, 2 virtual channels at 6.25 Gbit/s per lane, Versal GTY adapter); other configurations verified by simulation. No flight heritage.",
    "changes": [
     {
      "previous": "bd4d80b1f05ee5fda67a97ff4c760952a25a79a7",
@@ -842,8 +842,8 @@
     "hdl/ocp_mib/src/ocp_mib.vhd",
     "hdl/ocp_channel/src/ocp_channel.vhd"
    ],
-   "trl": 3,
-   "trlStatus": "Fully verified by simulation. Not yet tested on hardware, no flight heritage.",
+   "trl": 4,
+   "trlStatus": "Tested on hardware in the laboratory in a reference system (four lossless and near-lossless configurations); other configurations verified by simulation. No flight heritage.",
    "changes": [
     {
      "previous": "591c5f37644bcc994946c17f35fc8841060299be",
@@ -1118,8 +1118,8 @@
     "3rdParty/en_cl_fix/hdl/en_cl_fix_resize.vhd"
    ],
    "submodules": true,
-   "trl": 3,
-   "trlStatus": "Fully verified by simulation. Not yet tested on hardware, no flight heritage.",
+   "trl": 4,
+   "trlStatus": "Tested on hardware in the laboratory in a reference system (the ft entities and functions it exercised); other entities and functions verified by simulation. No flight heritage.",
    "changes": [
     {
      "previous": "1bc4fb90888cf24ac29bc54527c2982d2dec307c",

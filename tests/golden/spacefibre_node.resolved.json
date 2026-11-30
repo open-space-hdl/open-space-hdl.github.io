@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "catalog": "75afe851b7e7",
+  "catalog": "87d5cbef5017",
   "entity": "spacefibre_node",
   "ports": [
     {
@@ -6057,8 +6057,8 @@
       {
         "source": "openrmap",
         "name": "OpenRMAP",
-        "trl": 3,
-        "status": "Fully verified by simulation. Not yet tested on hardware, no flight heritage.",
+        "trl": 4,
+        "status": "Tested on hardware in the laboratory in a reference system (RMAP Target); other functions verified by simulation. No flight heritage.",
         "instances": [
           "rmap0"
         ]
@@ -6066,8 +6066,8 @@
       {
         "source": "openspp",
         "name": "OpenSPP",
-        "trl": 3,
-        "status": "Fully verified by simulation. Not yet tested on hardware, no flight heritage.",
+        "trl": 4,
+        "status": "Tested on hardware in the laboratory in a reference system (Octet String Service with CPTP); other functions verified by simulation. No flight heritage.",
         "instances": [
           "nchar0",
           "spp0"
@@ -6076,8 +6076,8 @@
       {
         "source": "openfibre",
         "name": "OpenFibre",
-        "trl": 3,
-        "status": "Fully verified by simulation. Not yet tested on hardware, no flight heritage.",
+        "trl": 4,
+        "status": "Tested on hardware in the laboratory in a reference system (4 lanes, 2 virtual channels at 6.25 Gbit/s per lane, Versal GTY adapter); other configurations verified by simulation. No flight heritage.",
         "instances": [
           "ofb0",
           "pa0"
@@ -6086,13 +6086,13 @@
       {
         "source": "olo",
         "name": "Open Logic FT",
-        "trl": 3,
-        "status": "Fully verified by simulation. Not yet tested on hardware, no flight heritage.",
+        "trl": 4,
+        "status": "Tested on hardware in the laboratory in a reference system (the ft entities and functions it exercised); other entities and functions verified by simulation. No flight heritage.",
         "instances": [
           "auto_rst_sys"
         ]
       }
     ],
-    "lowest": 3
+    "lowest": 4
   }
 }
