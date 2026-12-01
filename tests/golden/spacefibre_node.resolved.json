@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "catalog": "87d5cbef5017",
+  "catalog": "b671a0965484",
   "entity": "spacefibre_node",
   "ports": [
     {
@@ -5751,7 +5751,7 @@
       "library": "openrmap",
       "source": "openrmap",
       "url": "https://github.com/open-space-hdl/openrmap",
-      "commit": "0ed2aca4f0472e61e434e330da8c06d0a5e3eb93",
+      "commit": "a64b1b3acaa0272a409cad8959e90d39e2af3c04",
       "fileList": "compile_order.txt",
       "fileListFormat": "files",
       "verifiedWith": "4.8.0-ft.2",
@@ -5764,7 +5764,7 @@
       "library": "openspp",
       "source": "openspp",
       "url": "https://github.com/open-space-hdl/openspp",
-      "commit": "c385fc0d000434368b8bd471ec7e07287c1e01f6",
+      "commit": "7cfc34539ebcb6e81d325b8dbb8ebb8be5c25f8c",
       "fileList": "compile_order.txt",
       "fileListFormat": "files",
       "verifiedWith": "4.8.0-ft.2",
@@ -5778,7 +5778,7 @@
       "library": "openfibre",
       "source": "openfibre",
       "url": "https://github.com/open-space-hdl/openfibre",
-      "commit": "5513ceea5d68d75ca55719d8c281f44deb550f69",
+      "commit": "1a2c653518ab249d2fbdfab2a9517b7d53896eb7",
       "fileList": "compile_order.txt",
       "fileListFormat": "files",
       "verifiedWith": "4.8.0-ft.2",
@@ -5819,7 +5819,7 @@
           "registers": {
             "source": "openfibre",
             "url": "https://github.com/open-space-hdl/openfibre",
-            "commit": "5513ceea5d68d75ca55719d8c281f44deb550f69",
+            "commit": "1a2c653518ab249d2fbdfab2a9517b7d53896eb7",
             "header": "sw/ofb_regs.h",
             "doc": "hdl/ofb_mib/docs/register_map.md",
             "prefix": "OFB"
@@ -5849,7 +5849,7 @@
           "registers": {
             "source": "openrmap",
             "url": "https://github.com/open-space-hdl/openrmap",
-            "commit": "0ed2aca4f0472e61e434e330da8c06d0a5e3eb93",
+            "commit": "a64b1b3acaa0272a409cad8959e90d39e2af3c04",
             "header": "sw/omap_regs.h",
             "doc": "hdl/omap_mib/docs/register_map.md",
             "prefix": "OMAP"
@@ -5905,7 +5905,7 @@
           "registers": {
             "source": "openspp",
             "url": "https://github.com/open-space-hdl/openspp",
-            "commit": "c385fc0d000434368b8bd471ec7e07287c1e01f6",
+            "commit": "7cfc34539ebcb6e81d325b8dbb8ebb8be5c25f8c",
             "header": "sw/spp_regs.h",
             "doc": "hdl/spp_mib/docs/register_map.md",
             "prefix": "SPP"

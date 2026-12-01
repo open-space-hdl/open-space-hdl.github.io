@@ -1,8 +1,8 @@
 {
  "source": "opencompact",
  "repo": "https://github.com/open-space-hdl/opencompact",
- "commit": "468cd7e9ac85ca56c88f992920aa7f449bcf62c3",
- "tag": "v0.3.2",
+ "commit": "d354d46f7c6a561d47443b3ff3b523760d179a62",
+ "tag": "v1.0.0",
  "files": [
   {
    "path": "tools/estimate/ocp_throughput.mjs",

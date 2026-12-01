@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "catalog": "87d5cbef5017",
+  "catalog": "b671a0965484",
   "entity": "spw_compression_node_pipeline_reset",
   "ports": [
     {
@@ -5995,7 +5995,7 @@
       "library": "openspp",
       "source": "openspp",
       "url": "https://github.com/open-space-hdl/openspp",
-      "commit": "c385fc0d000434368b8bd471ec7e07287c1e01f6",
+      "commit": "7cfc34539ebcb6e81d325b8dbb8ebb8be5c25f8c",
       "fileList": "compile_order.txt",
       "fileListFormat": "files",
       "verifiedWith": "4.8.0-ft.2",
@@ -6023,7 +6023,7 @@
       "library": "opencompact",
       "source": "opencompact",
       "url": "https://github.com/open-space-hdl/opencompact",
-      "commit": "468cd7e9ac85ca56c88f992920aa7f449bcf62c3",
+      "commit": "d354d46f7c6a561d47443b3ff3b523760d179a62",
       "fileList": "compile_order.txt",
       "fileListFormat": "files",
       "verifiedWith": "4.8.0-ft.2",
@@ -6086,7 +6086,7 @@
           "registers": {
             "source": "opencompact",
             "url": "https://github.com/open-space-hdl/opencompact",
-            "commit": "468cd7e9ac85ca56c88f992920aa7f449bcf62c3",
+            "commit": "d354d46f7c6a561d47443b3ff3b523760d179a62",
             "header": "sw/ocp_regs.h",
             "doc": "hdl/ocp_mib/docs/register_map.md",
             "prefix": "OCP"
@@ -6169,7 +6169,7 @@
           "registers": {
             "source": "openspp",
             "url": "https://github.com/open-space-hdl/openspp",
-            "commit": "c385fc0d000434368b8bd471ec7e07287c1e01f6",
+            "commit": "7cfc34539ebcb6e81d325b8dbb8ebb8be5c25f8c",
             "header": "sw/spp_regs.h",
             "doc": "hdl/spp_mib/docs/register_map.md",
             "prefix": "SPP"

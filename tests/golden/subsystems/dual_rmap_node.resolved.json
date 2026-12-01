@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "catalog": "87d5cbef5017",
+  "catalog": "b671a0965484",
   "entity": "dual_rmap_node",
   "ports": [
     {
@@ -3884,7 +3884,7 @@
       "library": "openrmap",
       "source": "openrmap",
       "url": "https://github.com/open-space-hdl/openrmap",
-      "commit": "0ed2aca4f0472e61e434e330da8c06d0a5e3eb93",
+      "commit": "a64b1b3acaa0272a409cad8959e90d39e2af3c04",
       "fileList": "compile_order.txt",
       "fileListFormat": "files",
       "verifiedWith": "4.8.0-ft.2",
@@ -3920,7 +3920,7 @@
           "registers": {
             "source": "openrmap",
             "url": "https://github.com/open-space-hdl/openrmap",
-            "commit": "0ed2aca4f0472e61e434e330da8c06d0a5e3eb93",
+            "commit": "a64b1b3acaa0272a409cad8959e90d39e2af3c04",
             "header": "sw/omap_regs.h",
             "doc": "hdl/omap_mib/docs/register_map.md",
             "prefix": "OMAP"
@@ -3980,7 +3980,7 @@
           "registers": {
             "source": "openrmap",
             "url": "https://github.com/open-space-hdl/openrmap",
-            "commit": "0ed2aca4f0472e61e434e330da8c06d0a5e3eb93",
+            "commit": "a64b1b3acaa0272a409cad8959e90d39e2af3c04",
             "header": "sw/omap_regs.h",
             "doc": "hdl/omap_mib/docs/register_map.md",
             "prefix": "OMAP"
@@ -4309,7 +4309,7 @@
     {
       "name": "spw_port",
       "netlist": {
-        "catalog": "87d5cbef5017",
+        "catalog": "b671a0965484",
         "entity": "spw_port",
         "ports": [
           {
@@ -5496,7 +5496,7 @@
     {
       "name": "rmap_node",
       "netlist": {
-        "catalog": "87d5cbef5017",
+        "catalog": "b671a0965484",
         "entity": "rmap_node",
         "ports": [
           {
@@ -8365,7 +8365,7 @@
             "library": "openrmap",
             "source": "openrmap",
             "url": "https://github.com/open-space-hdl/openrmap",
-            "commit": "0ed2aca4f0472e61e434e330da8c06d0a5e3eb93",
+            "commit": "a64b1b3acaa0272a409cad8959e90d39e2af3c04",
             "fileList": "compile_order.txt",
             "fileListFormat": "files",
             "verifiedWith": "4.8.0-ft.2",
