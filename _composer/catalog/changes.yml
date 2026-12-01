@@ -97,6 +97,10 @@ openrmap:
     evidence: "PR #25 of the core: Open Logic pin `4.7.0-ft.11` (227eecd) to `4.8.0-ft.2` (1f4a6c3). No port, generic, stream format or register of OpenRMAP changes. Behaviour: at `AxiDataWidth_g` 8 with `AxiAddrWidth_g` 12 to 25 the memory master splits accesses at 2^(`AxiAddrWidth_g` - 2) - 1 bytes instead of 2^(`AxiAddrWidth_g` - 1) - 1 (more, shorter commands; bursts stay within `AxiMaxBeats_g`). The merge commit is the release v0.1.2 of the core."
     changes:
       - { block: openrmap/omap_core, kind: behaviour, text: "With Open Logic 4.8.0-ft.2 the memory master of the target counts the bytes of a command in two bits fewer than the address at every data width: at AxiDataWidth_g 8 with AxiAddrWidth_g 12 to 25 an access longer than 2^(AxiAddrWidth_g - 2) - 1 bytes (before 2^(AxiAddrWidth_g - 1) - 1) is split into several commands. Bursts stay within AxiMaxBeats_g; ports, generics, stream formats and the register map are unchanged." }
+  - previous: 0ed2aca4f0472e61e434e330da8c06d0a5e3eb93
+    pin: a64b1b3acaa0272a409cad8959e90d39e2af3c04
+    evidence: "PR #28 of the core: release 1.0.0 (TRL 4), documents only. The merge commit is the release v1.0.0 of the core."
+    changes: []
 
 openspp:
   - previous: 2d7ee8f92175d15e41d1e069f0db663de951d0c6
@@ -137,6 +141,10 @@ openspp:
   - previous: 1f40829d62f8693ad970234ba5d4257777064e0f
     pin: c385fc0d000434368b8bd471ec7e07287c1e01f6
     evidence: "PR #21 of the core: - Open Logic pin: 4.7.0-ft.12 (02a790d) to 4.8.0-ft.2 (1f4a6c3), based on Open Logic 4.8.0. - No change of the ports, generics, stream formats, `TUser` layouts or the register map of `spp_core`, `spp_nchar` or `spp_packetizer`. `compile_order.txt` does not change. The merge commit is the release v0.2.1 of the core."
+    changes: []
+  - previous: c385fc0d000434368b8bd471ec7e07287c1e01f6
+    pin: 7cfc34539ebcb6e81d325b8dbb8ebb8be5c25f8c
+    evidence: "PR #24 of the core: release 1.0.0 (TRL 4), documents only. The merge commit is the release v1.0.0 of the core."
     changes: []
 
 openfibre:
@@ -241,6 +249,10 @@ openfibre:
     pin: 5513ceea5d68d75ca55719d8c281f44deb550f69
     evidence: "PR #58 of the core: None: ports, generics and register map unchanged. Open Logic pin `4.7.0-ft.11` to `4.8.0-ft.2` (1f4a6c3), based on Open Logic 4.8.0; no Open Logic file that OpenFibre uses changes. The merge commit is the release v0.1.5 of the core."
     changes: []
+  - previous: 5513ceea5d68d75ca55719d8c281f44deb550f69
+    pin: 1a2c653518ab249d2fbdfab2a9517b7d53896eb7
+    evidence: "PR #62 of the core: release 1.0.0 (TRL 4), documents only. The merge commit is the release v1.0.0 of the core."
+    changes: []
 
 opencrypto:
   - previous: e03bc8cda75a660cc3e28bdc14d7f9409ddb0497
@@ -327,6 +339,10 @@ opencompact:
   - previous: 7956d5a7c19d32a6e21a4870f39a39c8846be81d
     pin: 468cd7e9ac85ca56c88f992920aa7f449bcf62c3
     evidence: "PR #50 of the core: No port, generic, stream format or register changes. Open Logic pin `4.7.0-ft.9` to `4.8.0-ft.2`. `tools/estimate/ocp_models.mjs` changes its model coefficients; its functions and their arguments stay. The merge commit is the release v0.3.2 of the core."
+    changes: []
+  - previous: 468cd7e9ac85ca56c88f992920aa7f449bcf62c3
+    pin: d354d46f7c6a561d47443b3ff3b523760d179a62
+    evidence: "PR #53 of the core: release 1.0.0 (TRL 4), documents only. The merge commit is the release v1.0.0 of the core."
     changes: []
 
 olo:
