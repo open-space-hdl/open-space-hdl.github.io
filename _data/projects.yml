@@ -79,7 +79,11 @@
   group: interfaces-protocols
   tagline: [ECSS-E-ST-50-13C]
   summary: Bus controller, remote terminal and bus monitor for the dual-redundant 1553 data bus, with the Manchester II codec in the core.
-  public: false
+  public: true
+  docs: true
+  trl: 3
+  trl_status: Fully verified by simulation. Not yet tested on hardware, no flight heritage.
+  roadmap: true
 
 - name: OpenCompact
   repo: opencompact
