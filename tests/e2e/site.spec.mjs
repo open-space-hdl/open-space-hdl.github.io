@@ -58,9 +58,13 @@ test('the start page groups the projects and shows every project exactly once', 
 test('a project that is not public yet shows Coming soon and no links, a public one its TRL and links', async ({ page }) => {
   await page.goto('/');
   const soon = page.locator('#projects .card').filter({ has: page.locator('.badge', { hasText: 'Coming soon' }) });
-  await expect(soon.locator('h4')).toHaveText(['Open1553']);
-  await expect(soon.locator('a')).toHaveCount(0);
-  await expect(soon.locator('.trl')).toHaveCount(0);
+  // every project of the family is public: no card shows Coming soon
+  await expect(soon).toHaveCount(0);
+  const mil = page.locator('#interfaces-protocols .card').filter({ has: page.locator('h4', { hasText: 'Open1553' }) });
+  await expect(mil.locator('.badge', { hasText: 'Coming soon' })).toHaveCount(0);
+  await expect(mil.locator('.trl')).toContainText('3');
+  await expect(mil.getByRole('link', { name: 'Documentation' })).toHaveAttribute('href', '/open1553/');
+  await expect(mil.getByRole('link', { name: 'Source on GitHub' })).toHaveAttribute('href', 'https://github.com/open-space-hdl/open1553');
   const dma = page.locator('#system-infrastructure .card');
   await expect(dma.locator('.trl')).toContainText('3');
   await expect(dma.getByRole('link', { name: 'Documentation' })).toHaveAttribute('href', '/opendma/');
@@ -136,8 +140,8 @@ test('the roadmap page is in the header of every page and on the TRL page, and l
     await expect(page.locator(`${target} h2`)).toHaveText(titles[i]);
   }
   // the roadmap of every core with a documentation site
-  await expect(page.locator('.link-row a')).toHaveText(['OpenWire', 'OpenFibre', 'OpenRMAP', 'OpenSPP', 'OpenCAN', 'OpenCompact', 'OpenCrypto', 'OpenISP', 'OpenDMA']);
-  for (const a of await page.locator('.link-row a').all()) await expect(a).toHaveAttribute('href', /^\/[a-z-]+\/docs\/roadmap\.html$/);
+  await expect(page.locator('.link-row a')).toHaveText(['OpenWire', 'OpenFibre', 'OpenRMAP', 'OpenSPP', 'OpenCAN', 'Open1553', 'OpenCompact', 'OpenCrypto', 'OpenISP', 'OpenDMA']);
+  for (const a of await page.locator('.link-row a').all()) await expect(a).toHaveAttribute('href', /^\/[a-z0-9-]+\/docs\/roadmap\.html$/);
   // the overview states the state of every section; the building blocks of phase 1 of the space link core come next
   await expect(page.locator('.roadmap-toc .toc-state')).toHaveText(['In progress', 'Next', 'Next', 'In progress', 'Planned', 'Planned']);
   await expect(page.locator('.roadmap-section .eyebrow')).toHaveText(['In progress', 'Next', 'Next', 'In progress', 'Planned', 'Planned']);
