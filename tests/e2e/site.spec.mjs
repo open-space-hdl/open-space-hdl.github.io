@@ -141,7 +141,7 @@ test('the roadmap page is in the header of every page and on the TRL page, and l
   }
   // the roadmap of every core with a documentation site
   await expect(page.locator('.link-row a')).toHaveText(['OpenWire', 'OpenFibre', 'OpenRMAP', 'OpenSPP', 'OpenCAN', 'Open1553', 'OpenCompact', 'OpenCrypto', 'OpenISP', 'OpenDMA']);
-  for (const a of await page.locator('.link-row a').all()) await expect(a).toHaveAttribute('href', /^\/[a-z-]+\/docs\/roadmap\.html$/);
+  for (const a of await page.locator('.link-row a').all()) await expect(a).toHaveAttribute('href', /^\/[a-z0-9-]+\/docs\/roadmap\.html$/);
   // the overview states the state of every section; the building blocks of phase 1 of the space link core come next
   await expect(page.locator('.roadmap-toc .toc-state')).toHaveText(['In progress', 'Next', 'Next', 'In progress', 'Planned', 'Planned']);
   await expect(page.locator('.roadmap-section .eyebrow')).toHaveText(['In progress', 'Next', 'Next', 'In progress', 'Planned', 'Planned']);
