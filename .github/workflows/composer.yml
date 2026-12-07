@@ -52,7 +52,7 @@ jobs:
         run: npm run typecheck
       - uses: ghdl/setup-ghdl@v1
         with:
-          version: latest
+          version: v6.0.0
           backend: mcode
       # Every example, the system of a user (tests/fixtures/spfi_encrypt.composer.json) and the fixture of subsystems
       # (two levels, the outer one used twice) are exported with the command line tool and analysed with GHDL file by
