@@ -78,7 +78,7 @@
   repo: open1553
   group: interfaces-protocols
   tagline: [ECSS-E-ST-50-13C]
-  summary: Bus controller, remote terminal and bus monitor for the dual-redundant 1553 data bus, with the Manchester II codec in the core.
+  summary: Bus controller, bus monitor and remote terminal with its data block transfer engine for the dual-redundant 1553 data bus.
   public: true
   docs: true
   trl: 3

@@ -1,0 +1,174 @@
+# Open1553 blocks. Ports and generics come from the VHDL entity at the pinned commit (sources.yml).
+
+blocks:
+  - id: open1553/o1553_core
+    kind: core
+    name: MIL-STD-1553B terminal
+    group: open1553
+    project: Open1553
+    source: open1553
+    entity: o1553_core
+    path: hdl/o1553_core/src/o1553_core.vhd
+    idPrefix: mil
+    doc: /open1553/docs/user_guide.html
+    summary: >-
+      MIL-STD-1553B terminal according to ECSS-E-ST-50-13C on a dual-redundant bus: remote terminal with the RT
+      functions of the ECSS services, optionally the bus controller (one role at a time), the bus monitor and the data
+      block transfer engine of the RT (ECSS 8.6), the Manchester II codec and a buffer memory of 8192 words with SECDED
+      ECC, programmed through one AXI4-Lite port.
+    clocks:
+      - port: Clk
+        primary: true
+        label: Clock
+        freqGeneric: ClkFreq_g
+        description: All of the core; an integer multiple of 2 MHz from 16 MHz to 400 MHz, so that a half bit is an exact number of cycles.
+    resets:
+      - { port: Rst, active: high, sync: async, description: Asynchronous reset; the core synchronises its release with olo_base_reset_gen. }
+    generics:
+      - name: ClkFreq_g
+        label: Clock frequency
+        unit: Hz
+        fromClock: Clk
+        example: 1.0e+8
+        description: >-
+          Frequency of Clk, an integer multiple of 2 MHz from 16 MHz to 400 MHz; the bit rate, the response time, every
+          protocol timer and the time tag are derived from it. The elaboration stops otherwise.
+      - { name: ScrubPeriod_g, label: Scrub period, unit: s, advanced: true, description: "Scrub pass period of the buffer memory; 0 scrubs in every cycle without a memory access, otherwise at least 1 ms." }
+      - { name: SyncStages_g, label: Synchroniser stages, advanced: true, description: Synchroniser stages of the receiver inputs and the address straps. }
+      - { name: RamRdLatency_g, label: RAM read latency, unit: cycles, advanced: true, description: Read latency of the RAM of the buffer memory, for the timing of the target technology. }
+      - { name: EccPipeline_g, label: ECC pipeline, advanced: true, description: Pipeline stages of the ECC decoder of the buffer memory. }
+      - { name: IncludeBc_g, label: Bus controller, description: "The core includes the bus controller; it runs as remote terminal or as bus controller, one role at a time. Without it the core is a remote terminal only." }
+      - { name: AllowOpenProfile_g, label: Open profile of the BC, advanced: true, enabledBy: IncludeBc_g, description: The open profile of the bus controller can be selected (BC_CONTROL.PROFILE). }
+      - { name: IncludeBm_g, label: Bus monitor, description: "The core includes the bus monitor, which records the traffic of both buses alone or beside the remote terminal, never beside the bus controller." }
+      - { name: IncludeDbt_g, label: Data block transfer engine, description: "The core includes the data block transfer engine of the remote terminal, which runs the RT side of the data block transfer service of ECSS-E-ST-50-13C 8.6 in hardware." }
+    interfaces:
+      - name: S_AxiLite
+        label: Registers and buffer memory
+        type: axi4lite
+        role: slave
+        clock: Clk
+        prefix: S_AxiLite_
+        params: { addrWidth: 16 }
+        description: "Registers at 0x0000 to 0x7FFF, the buffer memory at 0x8000 to 0xFFFF (word w at 0x8000 + 4 w, bits 15 to 0)."
+      - name: Irq
+        label: Interrupt
+        type: irq
+        role: event_out
+        clock: Clk
+        tieOff: open
+        signals: { irq: Irq }
+        # the registers of the interrupt in the register map of the block (the brief gives their offsets)
+        irqRegisters: { events: IRQ_FLAGS, enable: [IRQ_ENABLE] }
+      - name: Bus
+        label: 1553 transceivers
+        type: mil1553.bus
+        role: pins
+        clock: Clk
+        externalOnly: true
+        description: "Logic signals of one transceiver per bus, 2 bits each: index 0 bus A (nominal), index 1 bus B (redundant)."
+        signals: { tx_p: Bus_TxP, tx_n: Bus_TxN, tx_inh: Bus_TxInh, rx_en: Bus_RxEn, rx_p: Bus_RxP, rx_n: Bus_RxN }
+        asyncSignals: [rx_p, rx_n]
+      - name: RtAddr
+        label: Address straps
+        type: sig.control
+        role: event_in
+        clock: Clk
+        externalOnly: true
+        description: "RT address and its odd parity from the straps of the terminal connector (ECSS 5.5.2), asynchronous; an address with even parity or the address 31 makes the RT silent."
+        signals: { addr: Rt_Addr, parity: Rt_AddrParity }
+        asyncSignals: [addr, parity]
+      - name: RtInd
+        label: Mode code indications
+        type: sig.pulse
+        role: event_out
+        clock: Clk
+        tieOff: open
+        description: "One-cycle pulses of the mode commands: synchronize (1), synchronize with data word (17), reset remote terminal (8) and initiate self test (3). The same events set interrupt flags."
+        signals: { time_sync: Rt_TimeSync, frame_sync: Rt_FrameSync, reset_req: Rt_ResetReq, self_test_req: Rt_SelfTestReq }
+      - name: RtSyncData
+        label: Synchronize data word
+        type: sig.status
+        role: event_out
+        clock: Clk
+        tieOff: open
+        description: The data word of the last mode code 17 (synchronize with data word), valid with Rt_FrameSync and held until the next one.
+        signals: { sync_data: Rt_SyncData }
+      - name: BcTick
+        label: Time tick of the BC
+        type: sig.control
+        role: event_in
+        clock: Clk
+        enabledBy: IncludeBc_g
+        tieOff: default
+        description: "Tick of the on-board time master, asynchronous: a rising edge after at least two cycles of '0'; used with BC_CONTROL.TIME_SYNC = 1 and TICK_SRC = 0."
+        signals: { tick: Bc_TimeTick }
+        asyncSignals: [tick]
+      - name: BcFrame
+        label: Frame start of the BC
+        type: sig.pulse
+        role: event_out
+        clock: Clk
+        enabledBy: IncludeBc_g
+        tieOff: open
+        description: One-cycle pulse at every frame start of the bus controller, 2 cycles before the sync of the command word of the synchronization message; a combinational output.
+        signals: { frame_sync: Bc_FrameSync }
+      - name: BcFrameNum
+        label: Frame number of the BC
+        type: sig.status
+        role: event_out
+        clock: Clk
+        enabledBy: IncludeBc_g
+        tieOff: open
+        description: Frame number of the frame, valid with Bc_FrameSync and held until the next frame start; a combinational output.
+        signals: { frame_num: Bc_FrameNum }
+      - { name: ErrInj, label: Error injection, type: ecc.inject, role: event_in, clock: Clk, tieOff: default, description: "Tests only: injection into the buffer memory (22-bit codeword of 16 data bits and 6 check bits).", signals: { bitflip: ErrInj_BitFlip, valid: ErrInj_Valid } }
+      - { name: ErrInjRole, label: Role error injection, type: sig.control, role: event_in, clock: Clk, enabledBy: IncludeBc_g, tieOff: default, description: "Tests only: '1' inverts the complement copy of the role state of the bus controller.", signals: { role_flip: ErrInj_RoleFlip } }
+      - { name: ErrInjBm, label: Error injection of the BM, type: ecc.inject, role: event_in, clock: Clk, enabledBy: IncludeBm_g, tieOff: default, description: "Tests only: injection into the message buffers of the bus monitor; bus b has the flip pattern in bits 22 b + 21 to 22 b and the strobe in bit b.", signals: { bitflip: ErrInj_BmBitFlip, valid: ErrInj_BmValid } }
+    rules:
+      # hdl/o1553_core/src/o1553_core.vhd and user guide section 3 (D1): a half bit (0.5 us) is an exact number of cycles
+      - { kind: clock_freq_multiple, clock: Clk, multipleHz: 2.0e+6, tolerance: 0 }
+      - { kind: generic_range, generic: ClkFreq_g, min: 1.6e+7, max: 4.0e+8, message: "the clock is an integer multiple of 2 MHz from 16 MHz to 400 MHz (user guide, section 3)" }
+      # olo_ft_ram_sp_scrub (buffer memory): a scrub period of at least 1 ms, or 0
+      - { kind: generic_range, generic: ScrubPeriod_g, min: 0.001, unlessZero: true, message: "a scrub pass period below 1 ms other than 0 stops the elaboration" }
+      # o1553_core.vhd dbtClkCheck (CORE-DB-07): a warning at the elaboration below 20 MHz with the BM and DB-1
+      - kind: generic_range
+        generic: ClkFreq_g
+        min: 2.0e+7
+        when: [IncludeBm_g, IncludeDbt_g]
+        severity: warning
+        message: "with the bus monitor and the data block transfer engine the clock is at least 20 MHz: below it the receive deadlines of the engine beside the bus monitor are not met (user guide, section 9)"
+      - kind: same_domain
+        interfaces: [RtInd, RtSyncData]
+        message: "Rt_SyncData is valid with the pulse Rt_FrameSync; a crossing of the pulse and of the data word on their own does not keep them together."
+      - kind: same_domain
+        interfaces: [BcFrame, BcFrameNum]
+        message: "Bc_FrameNum is valid with the pulse Bc_FrameSync; a crossing of the pulse and of the frame number on their own does not keep them together."
+    idRegister: { address: "0x0000", value: "0x15530004" }
+    registers: { map: hdl/o1553_host/regs/o1553_regs.yml, header: sw/o1553_regs.h, doc: hdl/o1553_host/docs/register_map.md, prefix: O1553 }
+    # the ECC of the buffer memory and of the message buffers of the BM: counters per source, flags, error injection
+    protection:
+      evidence: "user guide section 7 (protection scope) and the register map (ECC_PROTOCOL, ECC_HOST, ECC_SCRUB, flags ECC_SEC and ECC_DED)"
+    init:
+      - { text: "After the reset wait for CORE_STATUS (0x0038) bit 0 INIT_DONE = 1: the core initialises the buffer memory in 8192 cycles." }
+      - { text: "Read ID (0x0000) = 0x15530004 and RT_ADDRESS (0x0020): bit 8 VALID = 1 with the address in bits 4:0; PARITY_ERR (bit 9) or ADDR_31 (bit 10) show wrong straps." }
+      - { text: "From INIT_DONE on the RT answers every legal command with the reset configuration. To configure it without answering, clear CONTROL (0x0004) bit 0 RT_EN, write RESP_TIME, CONTROL (BUS_EN, MON_EN: cleared for a transceiver without an echo), the illegal command tables, the control words and the transmit buffers (user guide, section 6.2), then set RT_EN again." }
+      - { text: "Clear the interrupt flags that are set by writing them back to IRQ_FLAGS (0x0048), then write IRQ_ENABLE (0x004C)." }
+      - { text: "The bus controller: CONTROL.RT_EN = 0 and BM_CONTROL.EN = 0, the bus profile in the buffer memory, then BC_COMMAND.START (user guide, sections 6.10 to 6.14).", when: [IncludeBc_g] }
+      - { text: "The bus monitor: the filter table and the ring in the buffer memory, BM_READ_INDEX = 0, then BM_CONTROL.EN (user guide, sections 6.15 to 6.18).", when: [IncludeBm_g] }
+      - { text: "The data block transfer engine: the ring and the acquisition buffer, DBT_READ_INDEX = 0, then DBT_CONTROL (0x00C8) with EN (user guide, section 6.19).", when: [IncludeDbt_g] }
+    endToEnd: "Connect a bus controller to bus A (a second core with IncludeBc_g, or a bus tester), send a receive command to the address of the straps and read the message with the sequence lock of the user guide, section 6.3: the message count of the subaddress advances and the buffer holds the data words."
+    constraints:
+      # the pins that enter the triplicated synchronisers (olo_intf_sync); Bc_TimeTick can also come from a block of the
+      # system, so it is a note
+      - { kind: false_path, fromPorts: [Bus_RxP, Bus_RxN, Rt_Addr, Rt_AddrParity, Rst] }
+      - { kind: io_register, ports: [Bus_TxP, Bus_TxN, Bus_TxInh], note: "Place the output flip-flops of the transmit signals in the I/O blocks: equal delays keep the zero crossings within the tolerance of MIL-STD-1553B 4.5.2.1.1.2." }
+    notes:
+      - Clk is an integer multiple of 2 MHz from 16 MHz to 400 MHz with an oscillator of +/- 0.1 % accuracy and long-term stability and 0.01 % short-term stability (MIL-STD-1553B 4.3.3.3); 125 MHz or 156.25 MHz are not multiples of 2 MHz.
+      - The transceivers, the coupling transformers and the bus are outside the core; the response time and the time-outs are measured at the core ports, so the transceiver delays add at point A (user guide, section 4.3).
+      - Clear CONTROL.MON_EN for a transceiver that does not pass the own transmission to its receiver outputs; otherwise every transmitted word is a loopback error.
+      - Enable the TMR of the synthesis tool and the safe implementation of state machines for the core.
+      - Leave the error injection ports at their defaults in a flight design.
+      - Bc_TimeTick enters a triplicated synchroniser (olo_intf_sync); from a device pin, give it a false path (set_false_path -through), or apply the constraint script of olo_intf_sync. Its pulses and pauses last at least two cycles of Clk.
+      - Register Bc_FrameSync and Bc_FrameNum before they leave the device or enter another clock domain; they are combinational outputs.
+      - With the data block transfer engine the bus profile of the BC sends a frame synchronization message (mode code 17) at the start of every frame.
+      - Write registers and the buffer memory as 32-bit words; a read that depends on a write waits for the write response. Time-outs of the interconnect are longer than 130 cycles of Clk (a read of a word with a double error is answered with SLVERR after 128 cycles).
