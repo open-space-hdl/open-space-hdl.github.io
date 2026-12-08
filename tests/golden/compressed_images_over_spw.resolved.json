@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "catalog": "70b9b8af150d",
+  "catalog": "1139088ab23b",
   "entity": "compressed_images_over_spw",
   "ports": [
     {
@@ -5779,7 +5779,7 @@
         "source": "opencompact",
         "name": "OpenCompact",
         "trl": 4,
-        "status": "Tested on hardware in the laboratory in a reference system (four lossless and near-lossless configurations); other configurations verified by simulation. No flight heritage.",
+        "status": "Version 1.0.0 tested on hardware in the laboratory in a reference system (four lossless and near-lossless configurations); version 1.1.0 and the other configurations verified by simulation. No flight heritage.",
         "instances": [
           "ocp0"
         ]

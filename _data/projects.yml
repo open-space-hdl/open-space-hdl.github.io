@@ -93,7 +93,7 @@
   public: true
   docs: true
   trl: 4
-  trl_status: Tested on hardware in the laboratory in a reference system (four lossless and near-lossless configurations); other configurations verified by simulation. No flight heritage.
+  trl_status: Version 1.0.0 tested on hardware in the laboratory in a reference system (four lossless and near-lossless configurations); version 1.1.0 and the other configurations verified by simulation. No flight heritage.
   roadmap: true
 
 - name: OpenCrypto
