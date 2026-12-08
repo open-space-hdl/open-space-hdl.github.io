@@ -1,7 +1,7 @@
 {
  "format": "open-space-composer-catalog",
  "formatVersion": 1,
- "id": "b671a0965484",
+ "id": "70b9b8af150d",
  "sources": [
   {
    "id": "openwire",
@@ -989,6 +989,58 @@
    ]
   },
   {
+   "id": "open1553",
+   "name": "Open1553",
+   "repo": "open1553",
+   "url": "https://github.com/open-space-hdl/open1553",
+   "doc": "/open1553/",
+   "commit": "393226be799b91677fe5f1ab27e093bfb45bc287",
+   "library": "open1553",
+   "fileList": "compile_order.txt",
+   "fileListFormat": "files",
+   "verifiedWith": "4.7.0-ft.11",
+   "note": "The submodules of the repository (open-logic, uvvm) serve its own tests; a system uses the olo library of the Composer. The Open Logic files that the core uses are the same in 4.7.0-ft.11, its submodule, and in the olo library of the Composer.",
+   "files": [
+    "hdl/o1553_codec/src/o1553_codec_pkg.vhd",
+    "hdl/o1553_codec/src/o1553_codec_monitor.vhd",
+    "hdl/o1553_codec/src/o1553_codec_fail_safe.vhd",
+    "hdl/o1553_codec/src/o1553_codec_encoder.vhd",
+    "hdl/o1553_codec/src/o1553_codec_decoder.vhd",
+    "hdl/o1553_codec/src/o1553_codec_bus_selector.vhd",
+    "hdl/o1553_codec/src/o1553_codec.vhd",
+    "hdl/o1553_host/src/o1553_regs_pkg.vhd",
+    "hdl/o1553_host/src/o1553_host_pkg.vhd",
+    "hdl/o1553_host/src/o1553_host_regs.vhd",
+    "hdl/o1553_host/src/o1553_host_mem.vhd",
+    "hdl/o1553_host/src/o1553_host.vhd",
+    "hdl/o1553_rt/src/o1553_rt_svc.vhd",
+    "hdl/o1553_rt/src/o1553_rt_status.vhd",
+    "hdl/o1553_rt/src/o1553_rt_mode.vhd",
+    "hdl/o1553_rt/src/o1553_rt_addr.vhd",
+    "hdl/o1553_rt/src/o1553_rt_pkg.vhd",
+    "hdl/o1553_rt/src/o1553_rt_seq.vhd",
+    "hdl/o1553_rt/src/o1553_rt_mem.vhd",
+    "hdl/o1553_rt/src/o1553_rt.vhd",
+    "hdl/o1553_bc/src/o1553_bc_pkg.vhd",
+    "hdl/o1553_bc/src/o1553_bc_seq.vhd",
+    "hdl/o1553_bc/src/o1553_bc_sched.vhd",
+    "hdl/o1553_bc/src/o1553_bc_mem.vhd",
+    "hdl/o1553_bc/src/o1553_bc.vhd",
+    "hdl/o1553_bm/src/o1553_bm_pkg.vhd",
+    "hdl/o1553_bm/src/o1553_bm_trk.vhd",
+    "hdl/o1553_bm/src/o1553_bm_mem.vhd",
+    "hdl/o1553_bm/src/o1553_bm.vhd",
+    "hdl/o1553_dbt/src/o1553_dbt_pkg.vhd",
+    "hdl/o1553_dbt/src/o1553_dbt_mem.vhd",
+    "hdl/o1553_dbt/src/o1553_dbt_rt.vhd",
+    "hdl/o1553_dbt/src/o1553_dbt.vhd",
+    "hdl/o1553_core/src/o1553_core_role.vhd",
+    "hdl/o1553_core/src/o1553_core.vhd"
+   ],
+   "trl": 3,
+   "trlStatus": "Fully verified by simulation. Not yet tested on hardware, no flight heritage."
+  },
+  {
    "id": "olo",
    "name": "Open Logic FT",
    "repo": "open-logic-ft",
@@ -998,7 +1050,7 @@
    "library": "olo",
    "fileList": "compile_order.txt",
    "fileListFormat": "files",
-   "note": "Clone with the submodule 3rdParty/en_cl_fix (git clone --recursive); compile_order.txt lists its files. 4.7.0-ft.6 adds olo_base_chunker and olo_axi_lite_decoder to 4.7.0-ft.2 (ft.3), fixes the error reporting of olo_axi_master_simple and the write word count of olo_axi_master_full (ft.4), the address of transfers that olo_axi_master_simple splits at AxiMaxBeats_g (ft.5), and the transfers of olo_axi_master_full with 8-bit data and narrow addresses (ft.6). 4.7.0-ft.8 adds the response code of a failed command to the AXI masters (outputs Wr_ErrorResp and Rd_ErrorResp), olo_intf_can and the Reed-Solomon codec (olo_base_rs_encode, olo_base_rs_decode), and fixes the beat counters of olo_axi_master_simple and the write word count of the largest commands of olo_axi_master_full (ft.7); it adds FIXED bursts to the AXI masters (inputs CmdWr_Fixed and CmdRd_Fixed, default '0'), olo_base_stream_join and olo_base_stream_split, drives Out_Be of olo_base_wconv_n2m with equal widths, and checks the byte enables of olo_base_wconv_n2m and the commands of olo_intf_i2c_master at the clock edge (ft.8). 4.7.0-ft.11 lets olo_axi_master_full overlap consecutive commands and adds the generics IntFifoDepth_g and EccPipeline_g to the fault-tolerant AXI masters (ft.9), resets the read alignment register of olo_axi_master_full (ft.10), matches the scoped constraint of the read path of olo_base_ram_sdp also after synthesis retiming and checks In_Last and In_Be of olo_base_crc only for an accepted beat (ft.11). 4.7.0-ft.12 adds olo_ft_reset_ctrl_axi, a reset of a group of blocks commanded through AXI4-Lite. 4.8.0-ft.2 has all of these changes on the release 4.8.0 of Open Logic: 4.8.0 contains the fixes of the AXI masters of ft.4 to ft.7, counts the bytes of a command of olo_axi_master_full in two bits fewer than the address also at 8-bit data (OpenRMAP 0.1.2 sizes its memory commands for it) and adds fixed-point entities (olo_fix_*); 4.8.0-ft.2 fixes the coefficient writes of olo_fix_fir_dec_semi_chtdm under QuestaSim with code coverage. Every core of the catalog is verified with 4.8.0-ft.2.",
+   "note": "Clone with the submodule 3rdParty/en_cl_fix (git clone --recursive); compile_order.txt lists its files. 4.7.0-ft.6 adds olo_base_chunker and olo_axi_lite_decoder to 4.7.0-ft.2 (ft.3), fixes the error reporting of olo_axi_master_simple and the write word count of olo_axi_master_full (ft.4), the address of transfers that olo_axi_master_simple splits at AxiMaxBeats_g (ft.5), and the transfers of olo_axi_master_full with 8-bit data and narrow addresses (ft.6). 4.7.0-ft.8 adds the response code of a failed command to the AXI masters (outputs Wr_ErrorResp and Rd_ErrorResp), olo_intf_can and the Reed-Solomon codec (olo_base_rs_encode, olo_base_rs_decode), and fixes the beat counters of olo_axi_master_simple and the write word count of the largest commands of olo_axi_master_full (ft.7); it adds FIXED bursts to the AXI masters (inputs CmdWr_Fixed and CmdRd_Fixed, default '0'), olo_base_stream_join and olo_base_stream_split, drives Out_Be of olo_base_wconv_n2m with equal widths, and checks the byte enables of olo_base_wconv_n2m and the commands of olo_intf_i2c_master at the clock edge (ft.8). 4.7.0-ft.11 lets olo_axi_master_full overlap consecutive commands and adds the generics IntFifoDepth_g and EccPipeline_g to the fault-tolerant AXI masters (ft.9), resets the read alignment register of olo_axi_master_full (ft.10), matches the scoped constraint of the read path of olo_base_ram_sdp also after synthesis retiming and checks In_Last and In_Be of olo_base_crc only for an accepted beat (ft.11). 4.7.0-ft.12 adds olo_ft_reset_ctrl_axi, a reset of a group of blocks commanded through AXI4-Lite. 4.8.0-ft.2 has all of these changes on the release 4.8.0 of Open Logic: 4.8.0 contains the fixes of the AXI masters of ft.4 to ft.7, counts the bytes of a command of olo_axi_master_full in two bits fewer than the address also at 8-bit data (OpenRMAP 0.1.2 sizes its memory commands for it) and adds fixed-point entities (olo_fix_*); 4.8.0-ft.2 fixes the coefficient writes of olo_fix_fir_dec_semi_chtdm under QuestaSim with code coverage. Every core of the catalog is verified with 4.8.0-ft.2, except Open1553, which is verified with 4.7.0-ft.11 and uses only Open Logic files that 4.8.0-ft.2 does not change.",
    "files": [
     "src/intf/vhdl/olo_intf_pkg_can.vhd",
     "src/base/vhdl/olo_base_pkg_crc.vhd",
@@ -1249,6 +1301,10 @@
     {
      "id": "opencompact",
      "name": "OpenCompact"
+    },
+    {
+     "id": "open1553",
+     "name": "Open1553"
     }
    ]
   },
@@ -1868,6 +1924,34 @@
      "dir": "out"
     },
     "ready": {
+     "dir": "in"
+    }
+   }
+  },
+  {
+   "id": "mil1553.bus",
+   "name": "MIL-STD-1553 transceivers",
+   "family": "MIL-STD-1553",
+   "kind": "pins",
+   "color": "#5F3DC4",
+   "description": "Logic signals of the transceivers of a dual-redundant MIL-STD-1553B bus, one bit per bus (transceivers, coupling transformers and the bus outside the core): the two halves of the Manchester II signal and the inhibit of the transmitter, the comparator outputs and the enable of the receiver.",
+   "signals": {
+    "tx_p": {
+     "dir": "out"
+    },
+    "tx_n": {
+     "dir": "out"
+    },
+    "tx_inh": {
+     "dir": "out"
+    },
+    "rx_en": {
+     "dir": "out"
+    },
+    "rx_p": {
+     "dir": "in"
+    },
+    "rx_n": {
      "dir": "in"
     }
    }
@@ -8010,6 +8094,719 @@
      "dir": "out",
      "vhdlType": "std_logic_vector(Ports_g - 1 downto 0)",
      "width": "Ports_g"
+    }
+   ]
+  },
+  {
+   "id": "open1553/o1553_core",
+   "kind": "core",
+   "name": "MIL-STD-1553B terminal",
+   "group": "open1553",
+   "source": "open1553",
+   "library": "open1553",
+   "entity": "o1553_core",
+   "path": "hdl/o1553_core/src/o1553_core.vhd",
+   "summary": "MIL-STD-1553B terminal according to ECSS-E-ST-50-13C on a dual-redundant bus: remote terminal with the RT functions of the ECSS services, optionally the bus controller (one role at a time), the bus monitor and the data block transfer engine of the RT (ECSS 8.6), the Manchester II codec and a buffer memory of 8192 words with SECDED ECC, programmed through one AXI4-Lite port.",
+   "idPrefix": "mil",
+   "doc": "/open1553/docs/user_guide.html",
+   "project": "Open1553",
+   "notes": [
+    "Clk is an integer multiple of 2 MHz from 16 MHz to 400 MHz with an oscillator of +/- 0.1 % accuracy and long-term stability and 0.01 % short-term stability (MIL-STD-1553B 4.3.3.3); 125 MHz or 156.25 MHz are not multiples of 2 MHz.",
+    "The transceivers, the coupling transformers and the bus are outside the core; the response time and the time-outs are measured at the core ports, so the transceiver delays add at point A (user guide, section 4.3).",
+    "Clear CONTROL.MON_EN for a transceiver that does not pass the own transmission to its receiver outputs; otherwise every transmitted word is a loopback error.",
+    "Enable the TMR of the synthesis tool and the safe implementation of state machines for the core.",
+    "Leave the error injection ports at their defaults in a flight design.",
+    "Bc_TimeTick enters a triplicated synchroniser (olo_intf_sync); from a device pin, give it a false path (set_false_path -through), or apply the constraint script of olo_intf_sync. Its pulses and pauses last at least two cycles of Clk.",
+    "Register Bc_FrameSync and Bc_FrameNum before they leave the device or enter another clock domain; they are combinational outputs.",
+    "With the data block transfer engine the bus profile of the BC sends a frame synchronization message (mode code 17) at the start of every frame.",
+    "Write registers and the buffer memory as 32-bit words; a read that depends on a write waits for the write response. Time-outs of the interconnect are longer than 130 cycles of Clk (a read of a word with a double error is answered with SLVERR after 128 cycles)."
+   ],
+   "rules": [
+    {
+     "kind": "clock_freq_multiple",
+     "clock": "Clk",
+     "multipleHz": 2000000.0,
+     "tolerance": 0
+    },
+    {
+     "kind": "generic_range",
+     "generic": "ClkFreq_g",
+     "min": 16000000.0,
+     "max": 400000000.0,
+     "message": "the clock is an integer multiple of 2 MHz from 16 MHz to 400 MHz (user guide, section 3)"
+    },
+    {
+     "kind": "generic_range",
+     "generic": "ScrubPeriod_g",
+     "min": 0.001,
+     "unlessZero": true,
+     "message": "a scrub pass period below 1 ms other than 0 stops the elaboration"
+    },
+    {
+     "kind": "generic_range",
+     "generic": "ClkFreq_g",
+     "min": 20000000.0,
+     "when": [
+      "IncludeBm_g",
+      "IncludeDbt_g"
+     ],
+     "severity": "warning",
+     "message": "with the bus monitor and the data block transfer engine the clock is at least 20 MHz: below it the receive deadlines of the engine beside the bus monitor are not met (user guide, section 9)"
+    },
+    {
+     "kind": "same_domain",
+     "interfaces": [
+      "RtInd",
+      "RtSyncData"
+     ],
+     "message": "Rt_SyncData is valid with the pulse Rt_FrameSync; a crossing of the pulse and of the data word on their own does not keep them together."
+    },
+    {
+     "kind": "same_domain",
+     "interfaces": [
+      "BcFrame",
+      "BcFrameNum"
+     ],
+     "message": "Bc_FrameNum is valid with the pulse Bc_FrameSync; a crossing of the pulse and of the frame number on their own does not keep them together."
+    }
+   ],
+   "constraints": [
+    {
+     "kind": "false_path",
+     "fromPorts": [
+      "Bus_RxP",
+      "Bus_RxN",
+      "Rt_Addr",
+      "Rt_AddrParity",
+      "Rst"
+     ]
+    },
+    {
+     "kind": "io_register",
+     "ports": [
+      "Bus_TxP",
+      "Bus_TxN",
+      "Bus_TxInh"
+     ],
+     "note": "Place the output flip-flops of the transmit signals in the I/O blocks: equal delays keep the zero crossings within the tolerance of MIL-STD-1553B 4.5.2.1.1.2."
+    }
+   ],
+   "idRegister": {
+    "address": "0x0000",
+    "value": "0x15530004"
+   },
+   "init": [
+    {
+     "text": "After the reset wait for CORE_STATUS (0x0038) bit 0 INIT_DONE = 1: the core initialises the buffer memory in 8192 cycles."
+    },
+    {
+     "text": "Read ID (0x0000) = 0x15530004 and RT_ADDRESS (0x0020): bit 8 VALID = 1 with the address in bits 4:0; PARITY_ERR (bit 9) or ADDR_31 (bit 10) show wrong straps."
+    },
+    {
+     "text": "From INIT_DONE on the RT answers every legal command with the reset configuration. To configure it without answering, clear CONTROL (0x0004) bit 0 RT_EN, write RESP_TIME, CONTROL (BUS_EN, MON_EN: cleared for a transceiver without an echo), the illegal command tables, the control words and the transmit buffers (user guide, section 6.2), then set RT_EN again."
+    },
+    {
+     "text": "Clear the interrupt flags that are set by writing them back to IRQ_FLAGS (0x0048), then write IRQ_ENABLE (0x004C)."
+    },
+    {
+     "text": "The bus controller: CONTROL.RT_EN = 0 and BM_CONTROL.EN = 0, the bus profile in the buffer memory, then BC_COMMAND.START (user guide, sections 6.10 to 6.14).",
+     "when": [
+      "IncludeBc_g"
+     ]
+    },
+    {
+     "text": "The bus monitor: the filter table and the ring in the buffer memory, BM_READ_INDEX = 0, then BM_CONTROL.EN (user guide, sections 6.15 to 6.18).",
+     "when": [
+      "IncludeBm_g"
+     ]
+    },
+    {
+     "text": "The data block transfer engine: the ring and the acquisition buffer, DBT_READ_INDEX = 0, then DBT_CONTROL (0x00C8) with EN (user guide, section 6.19).",
+     "when": [
+      "IncludeDbt_g"
+     ]
+    }
+   ],
+   "endToEnd": "Connect a bus controller to bus A (a second core with IncludeBc_g, or a bus tester), send a receive command to the address of the straps and read the message with the sequence lock of the user guide, section 6.3: the message count of the subaddress advances and the buffer holds the data words.",
+   "protection": {
+    "evidence": "user guide section 7 (protection scope) and the register map (ECC_PROTOCOL, ECC_HOST, ECC_SCRUB, flags ECC_SEC and ECC_DED)"
+   },
+   "registers": {
+    "map": "hdl/o1553_host/regs/o1553_regs.yml",
+    "header": "sw/o1553_regs.h",
+    "doc": "hdl/o1553_host/docs/register_map.md",
+    "prefix": "O1553"
+   },
+   "generics": [
+    {
+     "name": "ClkFreq_g",
+     "vhdlType": "real",
+     "kind": "real",
+     "required": true,
+     "label": "Clock frequency",
+     "description": "Frequency of Clk, an integer multiple of 2 MHz from 16 MHz to 400 MHz; the bit rate, the response time, every protocol timer and the time tag are derived from it. The elaboration stops otherwise.",
+     "fromClock": "Clk",
+     "unit": "Hz",
+     "example": 100000000.0
+    },
+    {
+     "name": "ScrubPeriod_g",
+     "vhdlType": "real",
+     "kind": "real",
+     "defaultText": "0.0",
+     "default": 0.0,
+     "label": "Scrub period",
+     "description": "Scrub pass period of the buffer memory; 0 scrubs in every cycle without a memory access, otherwise at least 1 ms.",
+     "advanced": true,
+     "unit": "s"
+    },
+    {
+     "name": "SyncStages_g",
+     "vhdlType": "positive range 2 to 4",
+     "kind": "integer",
+     "min": 2,
+     "max": 4,
+     "defaultText": "2",
+     "default": 2,
+     "label": "Synchroniser stages",
+     "description": "Synchroniser stages of the receiver inputs and the address straps.",
+     "advanced": true
+    },
+    {
+     "name": "RamRdLatency_g",
+     "vhdlType": "positive range 1 to 4",
+     "kind": "integer",
+     "min": 1,
+     "max": 4,
+     "defaultText": "1",
+     "default": 1,
+     "label": "RAM read latency",
+     "description": "Read latency of the RAM of the buffer memory",
+     "advanced": true,
+     "unit": "cycles"
+    },
+    {
+     "name": "EccPipeline_g",
+     "vhdlType": "natural range 0 to 2",
+     "kind": "integer",
+     "min": 0,
+     "max": 2,
+     "defaultText": "1",
+     "default": 1,
+     "label": "ECC pipeline",
+     "description": "Pipeline stages of the ECC decoder of the buffer memory.",
+     "advanced": true
+    },
+    {
+     "name": "IncludeBc_g",
+     "vhdlType": "boolean",
+     "kind": "boolean",
+     "defaultText": "false",
+     "default": false,
+     "label": "Bus controller",
+     "description": "The core includes the bus controller; it runs as remote terminal or as bus controller, one role at a time. Without it the core is a remote terminal only."
+    },
+    {
+     "name": "AllowOpenProfile_g",
+     "vhdlType": "boolean",
+     "kind": "boolean",
+     "defaultText": "false",
+     "default": false,
+     "label": "Open profile of the BC",
+     "description": "The open profile of the bus controller can be selected (BC_CONTROL.PROFILE).",
+     "advanced": true,
+     "enabledBy": "IncludeBc_g"
+    },
+    {
+     "name": "IncludeBm_g",
+     "vhdlType": "boolean",
+     "kind": "boolean",
+     "defaultText": "false",
+     "default": false,
+     "label": "Bus monitor",
+     "description": "The core includes the bus monitor, which records the traffic of both buses alone or beside the remote terminal, never beside the bus controller."
+    },
+    {
+     "name": "IncludeDbt_g",
+     "vhdlType": "boolean",
+     "kind": "boolean",
+     "defaultText": "false",
+     "default": false,
+     "label": "Data block transfer engine",
+     "description": "The core includes the data block transfer engine of the remote terminal, which runs the RT side of the data block transfer service of ECSS-E-ST-50-13C 8.6 in hardware."
+    }
+   ],
+   "clocks": [
+    {
+     "port": "Clk",
+     "primary": true,
+     "label": "Clock",
+     "freqGeneric": "ClkFreq_g",
+     "description": "All of the core; an integer multiple of 2 MHz from 16 MHz to 400 MHz, so that a half bit is an exact number of cycles."
+    }
+   ],
+   "resets": [
+    {
+     "port": "Rst",
+     "active": "high",
+     "sync": "async",
+     "description": "Asynchronous reset; the core synchronises its release with olo_base_reset_gen."
+    }
+   ],
+   "interfaces": [
+    {
+     "name": "S_AxiLite",
+     "type": "axi4lite",
+     "role": "slave",
+     "clock": "Clk",
+     "label": "Registers and buffer memory",
+     "description": "Registers at 0x0000 to 0x7FFF, the buffer memory at 0x8000 to 0xFFFF (word w at 0x8000 + 4 w, bits 15 to 0).",
+     "params": {
+      "addrWidth": 16
+     },
+     "signals": {
+      "AwAddr": "S_AxiLite_AwAddr",
+      "AwValid": "S_AxiLite_AwValid",
+      "AwReady": "S_AxiLite_AwReady",
+      "WData": "S_AxiLite_WData",
+      "WStrb": "S_AxiLite_WStrb",
+      "WValid": "S_AxiLite_WValid",
+      "WReady": "S_AxiLite_WReady",
+      "BResp": "S_AxiLite_BResp",
+      "BValid": "S_AxiLite_BValid",
+      "BReady": "S_AxiLite_BReady",
+      "ArAddr": "S_AxiLite_ArAddr",
+      "ArValid": "S_AxiLite_ArValid",
+      "ArReady": "S_AxiLite_ArReady",
+      "RData": "S_AxiLite_RData",
+      "RResp": "S_AxiLite_RResp",
+      "RValid": "S_AxiLite_RValid",
+      "RReady": "S_AxiLite_RReady"
+     }
+    },
+    {
+     "name": "Irq",
+     "type": "irq",
+     "role": "event_out",
+     "clock": "Clk",
+     "label": "Interrupt",
+     "tieOff": "open",
+     "irqRegisters": {
+      "enable": [
+       {
+        "name": "IRQ_ENABLE",
+        "offset": 76
+       }
+      ],
+      "events": {
+       "name": "IRQ_FLAGS",
+       "offset": 72
+      }
+     },
+     "signals": {
+      "irq": "Irq"
+     }
+    },
+    {
+     "name": "Bus",
+     "type": "mil1553.bus",
+     "role": "pins",
+     "clock": "Clk",
+     "label": "1553 transceivers",
+     "description": "Logic signals of one transceiver per bus, 2 bits each: index 0 bus A (nominal), index 1 bus B (redundant).",
+     "externalOnly": true,
+     "asyncSignals": [
+      "rx_p",
+      "rx_n"
+     ],
+     "signals": {
+      "tx_p": "Bus_TxP",
+      "tx_n": "Bus_TxN",
+      "tx_inh": "Bus_TxInh",
+      "rx_en": "Bus_RxEn",
+      "rx_p": "Bus_RxP",
+      "rx_n": "Bus_RxN"
+     }
+    },
+    {
+     "name": "RtAddr",
+     "type": "sig.control",
+     "role": "event_in",
+     "clock": "Clk",
+     "label": "Address straps",
+     "description": "RT address and its odd parity from the straps of the terminal connector (ECSS 5.5.2), asynchronous; an address with even parity or the address 31 makes the RT silent.",
+     "externalOnly": true,
+     "asyncSignals": [
+      "addr",
+      "parity"
+     ],
+     "signals": {
+      "addr": "Rt_Addr",
+      "parity": "Rt_AddrParity"
+     }
+    },
+    {
+     "name": "RtInd",
+     "type": "sig.pulse",
+     "role": "event_out",
+     "clock": "Clk",
+     "label": "Mode code indications",
+     "description": "One-cycle pulses of the mode commands: synchronize (1), synchronize with data word (17), reset remote terminal (8) and initiate self test (3). The same events set interrupt flags.",
+     "tieOff": "open",
+     "signals": {
+      "time_sync": "Rt_TimeSync",
+      "frame_sync": "Rt_FrameSync",
+      "reset_req": "Rt_ResetReq",
+      "self_test_req": "Rt_SelfTestReq"
+     }
+    },
+    {
+     "name": "RtSyncData",
+     "type": "sig.status",
+     "role": "event_out",
+     "clock": "Clk",
+     "label": "Synchronize data word",
+     "description": "The data word of the last mode code 17 (synchronize with data word), valid with Rt_FrameSync and held until the next one.",
+     "tieOff": "open",
+     "signals": {
+      "sync_data": "Rt_SyncData"
+     }
+    },
+    {
+     "name": "BcTick",
+     "type": "sig.control",
+     "role": "event_in",
+     "clock": "Clk",
+     "label": "Time tick of the BC",
+     "description": "Tick of the on-board time master, asynchronous: a rising edge after at least two cycles of '0'; used with BC_CONTROL.TIME_SYNC = 1 and TICK_SRC = 0.",
+     "enabledBy": "IncludeBc_g",
+     "tieOff": "default",
+     "asyncSignals": [
+      "tick"
+     ],
+     "signals": {
+      "tick": "Bc_TimeTick"
+     }
+    },
+    {
+     "name": "BcFrame",
+     "type": "sig.pulse",
+     "role": "event_out",
+     "clock": "Clk",
+     "label": "Frame start of the BC",
+     "description": "One-cycle pulse at every frame start of the bus controller, 2 cycles before the sync of the command word of the synchronization message; a combinational output.",
+     "enabledBy": "IncludeBc_g",
+     "tieOff": "open",
+     "signals": {
+      "frame_sync": "Bc_FrameSync"
+     }
+    },
+    {
+     "name": "BcFrameNum",
+     "type": "sig.status",
+     "role": "event_out",
+     "clock": "Clk",
+     "label": "Frame number of the BC",
+     "description": "Frame number of the frame, valid with Bc_FrameSync and held until the next frame start; a combinational output.",
+     "enabledBy": "IncludeBc_g",
+     "tieOff": "open",
+     "signals": {
+      "frame_num": "Bc_FrameNum"
+     }
+    },
+    {
+     "name": "ErrInj",
+     "type": "ecc.inject",
+     "role": "event_in",
+     "clock": "Clk",
+     "label": "Error injection",
+     "description": "Tests only: injection into the buffer memory (22-bit codeword of 16 data bits and 6 check bits).",
+     "tieOff": "default",
+     "signals": {
+      "bitflip": "ErrInj_BitFlip",
+      "valid": "ErrInj_Valid"
+     }
+    },
+    {
+     "name": "ErrInjRole",
+     "type": "sig.control",
+     "role": "event_in",
+     "clock": "Clk",
+     "label": "Role error injection",
+     "description": "Tests only: '1' inverts the complement copy of the role state of the bus controller.",
+     "enabledBy": "IncludeBc_g",
+     "tieOff": "default",
+     "signals": {
+      "role_flip": "ErrInj_RoleFlip"
+     }
+    },
+    {
+     "name": "ErrInjBm",
+     "type": "ecc.inject",
+     "role": "event_in",
+     "clock": "Clk",
+     "label": "Error injection of the BM",
+     "description": "Tests only: injection into the message buffers of the bus monitor; bus b has the flip pattern in bits 22 b + 21 to 22 b and the strobe in bit b.",
+     "enabledBy": "IncludeBm_g",
+     "tieOff": "default",
+     "signals": {
+      "bitflip": "ErrInj_BmBitFlip",
+      "valid": "ErrInj_BmValid"
+     }
+    }
+   ],
+   "ports": [
+    {
+     "name": "Clk",
+     "dir": "in",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "Rst",
+     "dir": "in",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "S_AxiLite_ArAddr",
+     "dir": "in",
+     "vhdlType": "std_logic_vector(15 downto 0)",
+     "width": "16"
+    },
+    {
+     "name": "S_AxiLite_ArValid",
+     "dir": "in",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "S_AxiLite_ArReady",
+     "dir": "out",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "S_AxiLite_AwAddr",
+     "dir": "in",
+     "vhdlType": "std_logic_vector(15 downto 0)",
+     "width": "16"
+    },
+    {
+     "name": "S_AxiLite_AwValid",
+     "dir": "in",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "S_AxiLite_AwReady",
+     "dir": "out",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "S_AxiLite_WData",
+     "dir": "in",
+     "vhdlType": "std_logic_vector(31 downto 0)",
+     "width": "32"
+    },
+    {
+     "name": "S_AxiLite_WStrb",
+     "dir": "in",
+     "vhdlType": "std_logic_vector(3 downto 0)",
+     "width": "4"
+    },
+    {
+     "name": "S_AxiLite_WValid",
+     "dir": "in",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "S_AxiLite_WReady",
+     "dir": "out",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "S_AxiLite_BResp",
+     "dir": "out",
+     "vhdlType": "std_logic_vector(1 downto 0)",
+     "width": "2"
+    },
+    {
+     "name": "S_AxiLite_BValid",
+     "dir": "out",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "S_AxiLite_BReady",
+     "dir": "in",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "S_AxiLite_RData",
+     "dir": "out",
+     "vhdlType": "std_logic_vector(31 downto 0)",
+     "width": "32"
+    },
+    {
+     "name": "S_AxiLite_RResp",
+     "dir": "out",
+     "vhdlType": "std_logic_vector(1 downto 0)",
+     "width": "2"
+    },
+    {
+     "name": "S_AxiLite_RValid",
+     "dir": "out",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "S_AxiLite_RReady",
+     "dir": "in",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "Irq",
+     "dir": "out",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "Bus_TxP",
+     "dir": "out",
+     "vhdlType": "std_logic_vector(1 downto 0)",
+     "width": "2"
+    },
+    {
+     "name": "Bus_TxN",
+     "dir": "out",
+     "vhdlType": "std_logic_vector(1 downto 0)",
+     "width": "2"
+    },
+    {
+     "name": "Bus_TxInh",
+     "dir": "out",
+     "vhdlType": "std_logic_vector(1 downto 0)",
+     "width": "2"
+    },
+    {
+     "name": "Bus_RxEn",
+     "dir": "out",
+     "vhdlType": "std_logic_vector(1 downto 0)",
+     "width": "2"
+    },
+    {
+     "name": "Bus_RxP",
+     "dir": "in",
+     "vhdlType": "std_logic_vector(1 downto 0)",
+     "width": "2"
+    },
+    {
+     "name": "Bus_RxN",
+     "dir": "in",
+     "vhdlType": "std_logic_vector(1 downto 0)",
+     "width": "2"
+    },
+    {
+     "name": "Rt_Addr",
+     "dir": "in",
+     "vhdlType": "std_logic_vector(4 downto 0)",
+     "width": "5"
+    },
+    {
+     "name": "Rt_AddrParity",
+     "dir": "in",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "Rt_TimeSync",
+     "dir": "out",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "Rt_FrameSync",
+     "dir": "out",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "Rt_SyncData",
+     "dir": "out",
+     "vhdlType": "std_logic_vector(15 downto 0)",
+     "width": "16"
+    },
+    {
+     "name": "Rt_ResetReq",
+     "dir": "out",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "Rt_SelfTestReq",
+     "dir": "out",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "ErrInj_BitFlip",
+     "dir": "in",
+     "vhdlType": "std_logic_vector(eccCodewordWidth(16) - 1 downto 0)",
+     "width": "eccCodewordWidth(16)",
+     "default": "(others => '0')"
+    },
+    {
+     "name": "ErrInj_Valid",
+     "dir": "in",
+     "vhdlType": "std_logic",
+     "width": "1",
+     "default": "'0'"
+    },
+    {
+     "name": "Bc_TimeTick",
+     "dir": "in",
+     "vhdlType": "std_logic",
+     "width": "1",
+     "default": "'0'"
+    },
+    {
+     "name": "Bc_FrameSync",
+     "dir": "out",
+     "vhdlType": "std_logic",
+     "width": "1"
+    },
+    {
+     "name": "Bc_FrameNum",
+     "dir": "out",
+     "vhdlType": "std_logic_vector(7 downto 0)",
+     "width": "8"
+    },
+    {
+     "name": "ErrInj_RoleFlip",
+     "dir": "in",
+     "vhdlType": "std_logic",
+     "width": "1",
+     "default": "'0'"
+    },
+    {
+     "name": "ErrInj_BmBitFlip",
+     "dir": "in",
+     "vhdlType": "std_logic_vector(43 downto 0)",
+     "width": "44",
+     "default": "(others => '0')"
+    },
+    {
+     "name": "ErrInj_BmValid",
+     "dir": "in",
+     "vhdlType": "std_logic_vector(1 downto 0)",
+     "width": "2",
+     "default": "(others => '0')"
     }
    ]
   },

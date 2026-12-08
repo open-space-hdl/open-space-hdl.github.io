@@ -365,6 +365,24 @@ types:
       valid: { dir: out }
       ready: { dir: in }
 
+  # MIL-STD-1553 ------------------------------------------------------------------------------------------------------
+  - id: mil1553.bus
+    name: MIL-STD-1553 transceivers
+    family: MIL-STD-1553
+    kind: pins
+    color: "#5F3DC4"
+    description: >-
+      Logic signals of the transceivers of a dual-redundant MIL-STD-1553B bus, one bit per bus (transceivers, coupling
+      transformers and the bus outside the core): the two halves of the Manchester II signal and the inhibit of the
+      transmitter, the comparator outputs and the enable of the receiver.
+    signals:
+      tx_p: { dir: out }
+      tx_n: { dir: out }
+      tx_inh: { dir: out }
+      rx_en: { dir: out }
+      rx_p: { dir: in }
+      rx_n: { dir: in }
+
   # Buses and events --------------------------------------------------------------------------------------------------
   - id: axi4
     name: AXI4 memory bus
