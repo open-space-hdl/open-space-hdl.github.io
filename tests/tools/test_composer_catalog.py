@@ -142,5 +142,69 @@ class PinSteps(unittest.TestCase):
         self.assert_error(self.check(step), "share history after base")
 
 
+TOP = """\
+entity top is
+    port (
+        Clk : in std_logic;
+        Rst : in std_logic -- the unsynchronised reset
+    );
+end entity;
+architecture struct of top is
+begin
+    i_sub : entity work.sub
+        port map (
+            Clk   => Clk,
+            RstIn => Rst,
+            Rst   => RstI
+        );
+end architecture;
+"""
+SUB_GEN = """\
+entity sub is
+    port (Clk : in std_logic; RstIn : in std_logic; Rst : out std_logic);
+end entity;
+architecture rtl of sub is
+begin
+    i_rst : entity olo.olo_base_reset_gen
+        port map (Clk => Clk, RstOut => Rst, RstIn => RstIn);
+end architecture;
+"""
+
+
+class ResetUses(unittest.TestCase):
+    """An asynchronous reset input may only feed RstIn of olo_base_reset_gen, also through an entity of the block's own
+    repository (raw_reset_uses with a resolver of its entities)."""
+
+    @staticmethod
+    def resolver(texts: dict[str, str]):
+        return lambda library, entity: texts.get(entity) if library in ("work", "core") else None
+
+    def test_direct_reset_generator_passes(self) -> None:
+        self.assertEqual(cc.raw_reset_uses(SUB_GEN, "RstIn"), [])
+
+    def test_reset_generator_in_an_own_entity_passes(self) -> None:
+        self.assertEqual(cc.raw_reset_uses(TOP, "Rst", self.resolver({"sub": SUB_GEN})), [])
+        lib = TOP.replace("entity work.sub", "entity core.sub")
+        self.assertEqual(cc.raw_reset_uses(lib, "Rst", self.resolver({"sub": SUB_GEN})), [])
+
+    def test_own_entity_that_uses_the_reset_fails(self) -> None:
+        used = SUB_GEN.replace("begin\n", "begin\n    Busy <= RstIn;\n")
+        found = cc.raw_reset_uses(TOP, "Rst", self.resolver({"sub": used}))
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0][0], 12)
+        self.assertIn("as RstIn of sub, which uses it in 'Busy <= RstIn;' (its line 6)", found[0][1])
+
+    def test_entity_of_another_library_fails(self) -> None:
+        other = TOP.replace("entity work.sub", "entity olo.sub")
+        self.assertEqual(cc.raw_reset_uses(other, "Rst", self.resolver({"sub": SUB_GEN})), [(12, "as RstIn of sub")])
+
+    def test_without_resolver_an_own_entity_fails(self) -> None:
+        self.assertEqual(cc.raw_reset_uses(TOP, "Rst"), [(12, "as RstIn of sub")])
+
+    def test_other_formal_of_an_unknown_entity_fails(self) -> None:
+        found = cc.raw_reset_uses(TOP.replace("RstIn => Rst", "Clr   => Rst"), "Rst", self.resolver({}))
+        self.assertEqual(found, [(12, "in 'Clr   => Rst,'")])
+
+
 if __name__ == "__main__":
     unittest.main()

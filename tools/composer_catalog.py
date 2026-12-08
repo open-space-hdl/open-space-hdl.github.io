@@ -1463,7 +1463,7 @@ def build_block(ctx: Context, b: dict, sources: dict, types: dict, groups: dict)
         # timing exception on Rst, so the block must release it through olo_base_reset_gen, whose scoped constraints
         # cut the paths into its synchronisers
         if r.get("dir", "in") == "in" and (r.get("sync") == "async" or not r.get("clock")) and b["entity"] != "olo_base_reset_gen":
-            for line, how in raw_reset_uses(text, r["port"]):
+            for line, how in raw_reset_uses(text, r["port"], entity_resolver(ctx, src)):
                 ctx.err(where, f"reset {r['port']} gets the unsynchronised system reset, but {b['path']} line {line} uses it {how}; "
                                "it may only feed RstIn of olo_base_reset_gen (or declare the reset synchronous to a clock)")
         resets.append(dict(r))
@@ -2008,30 +2008,64 @@ def check_block_model(ctx: Context, blocks: list[dict], sources: dict) -> None:
                         "before": files.index(blk["path"])}
 
 
-def raw_reset_uses(text: str, port: str) -> list[tuple[int, str]]:
+def raw_reset_uses(text: str, port: str, resolve=None, depth: int = 0) -> list[tuple[int, str]]:
     """The uses of a reset input in the architecture of a block other than as RstIn of olo_base_reset_gen: (line, how).
     Allowed are the port declaration, the port as the formal of an instance (Rst => LinkRst) and RstIn => <port> in an
-    instance of olo_base_reset_gen."""
+    instance of olo_base_reset_gen. resolve(library, entity) gives the text of an entity of the block's own repository
+    (library work or the library of the source), or None: the port as the actual of a formal of such an instance is
+    allowed when the entity uses that formal only in the same way, followed down to a depth of 8."""
     lines = [re.sub(r"--.*", "", ln) for ln in text.splitlines()]
     found = []
     entity = None
+    library = None
     for k, ln in enumerate(lines, 1):
         m = re.search(r"\bentity\s+(\w+)\.(\w+)", ln, re.I)
         if m:
-            entity = m.group(2).lower()
+            library, entity = m.group(1).lower(), m.group(2).lower()
         for occ in re.finditer(rf"(?<![\w.]){re.escape(port)}(?!\w)", ln, re.I):
             before, after = ln[:occ.start()], ln[occ.end():]
             if re.match(r"\s*:\s*(in|out|inout)\b", after, re.I):
                 continue  # the port declaration
             if re.match(r"\s*=>", after):
                 continue  # the formal of an instance
-            if re.search(r"\bRstIn\s*=>\s*$", before, re.I):
-                if entity == "olo_base_reset_gen":
-                    continue
+            formal = re.search(r"\b(\w+)\s*=>\s*$", before)
+            if formal and formal.group(1).lower() == "rstin" and entity == "olo_base_reset_gen":
+                continue
+            sub = resolve(library, entity) if formal and entity and resolve and depth < 8 else None
+            if sub is not None:
+                deeper = raw_reset_uses(sub, formal.group(1), resolve, depth + 1)
+                found += [(k, f"as {formal.group(1)} of {entity}, which uses it {how} (its line {line})") for line, how in deeper]
+                continue
+            if formal and formal.group(1).lower() == "rstin":
                 found.append((k, f"as RstIn of {entity or 'an instance'}"))
                 continue
             found.append((k, f"in '{ln.strip()}'"))
     return found
+
+
+_ENTITY_INDEX: dict[str, dict[str, str]] = {}
+
+
+def entity_resolver(ctx: Context, src: dict):
+    """resolve(library, entity) for raw_reset_uses: the text of an entity of the repository of the source at the pin,
+    for the libraries work and the library of the source; None otherwise."""
+    if src["id"] not in _ENTITY_INDEX:
+        out = git_ok_output(ctx.repos / src["repo"], "grep", "-i", "-E", r"^\s*entity\s+[a-z0-9_]+\s+is\b", src["sha"], "--", "*.vhd")
+        index: dict[str, str] = {}
+        for line in out.splitlines():
+            _, path, text = line.split(":", 2)
+            m = re.match(r"\s*entity\s+(\w+)\s+is\b", text, re.I)
+            if m:
+                index.setdefault(m.group(1).lower(), path)
+        _ENTITY_INDEX[src["id"]] = index
+    index = _ENTITY_INDEX[src["id"]]
+
+    def resolve(library: str | None, entity: str | None) -> str | None:
+        if library not in ("work", str(src.get("library", "")).lower()) or entity not in index:
+            return None
+        return git(ctx.repos / src["repo"], "show", f"{src['sha']}:{index[entity]}")
+
+    return resolve
 
 
 def substitute_constants(text: str, env: dict[str, Num]) -> str:
