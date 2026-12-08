@@ -1,7 +1,7 @@
 {
  "format": "open-space-composer-catalog",
  "formatVersion": 1,
- "id": "70b9b8af150d",
+ "id": "1139088ab23b",
  "sources": [
   {
    "id": "openwire",
@@ -861,7 +861,7 @@
     "hdl/ocp_channel/src/ocp_channel.vhd"
    ],
    "trl": 4,
-   "trlStatus": "Tested on hardware in the laboratory in a reference system (four lossless and near-lossless configurations); other configurations verified by simulation. No flight heritage.",
+   "trlStatus": "Version 1.0.0 tested on hardware in the laboratory in a reference system (four lossless and near-lossless configurations); version 1.1.0 and the other configurations verified by simulation. No flight heritage.",
    "changes": [
     {
      "previous": "591c5f37644bcc994946c17f35fc8841060299be",

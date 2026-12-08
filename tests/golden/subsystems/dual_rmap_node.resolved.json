@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "catalog": "70b9b8af150d",
+  "catalog": "1139088ab23b",
   "entity": "dual_rmap_node",
   "ports": [
     {
@@ -4309,7 +4309,7 @@
     {
       "name": "spw_port",
       "netlist": {
-        "catalog": "70b9b8af150d",
+        "catalog": "1139088ab23b",
         "entity": "spw_port",
         "ports": [
           {
@@ -5496,7 +5496,7 @@
     {
       "name": "rmap_node",
       "netlist": {
-        "catalog": "70b9b8af150d",
+        "catalog": "1139088ab23b",
         "entity": "rmap_node",
         "ports": [
           {
